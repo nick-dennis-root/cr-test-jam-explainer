@@ -37,6 +37,11 @@ class SnapshotTest(unittest.TestCase):
         self.assertNotIn('Due today', item['cases'])
         self.assertIn('Overdue / unpaid', item['cases'])
 
+    def test_plan_filter_does_not_treat_excluded_plan_as_applicable(self):
+        rows = [[], [], [], HEADER, ['S-38', 'Keep monthly billing', '', '', 'Yellow', '', '', '', 'Expected: No paid-in-full toggle. Show monthly schedule.']]
+        item = snapshot(rows, '2026-12-06T11:00:00-06:00')['scenarios'][0]
+        self.assertEqual(item['plans'], ['Monthly'])
+
     def test_new_scenario_without_expected_fails_closed(self):
         rows = [[], [], [], HEADER, ['S-01', 'Move', '', '', 'Green', '', '', '', 'No expected result']]
         with self.assertRaises(ValueError):

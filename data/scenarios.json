@@ -161,7 +161,6 @@
       "row": 18,
       "states": [],
       "plans": [
-        "Monthly",
         "Full term"
       ],
       "cases": [
@@ -470,8 +469,7 @@
         "IL"
       ],
       "plans": [
-        "Monthly",
-        "Full term"
+        "Monthly"
       ],
       "cases": [
         "Due today"

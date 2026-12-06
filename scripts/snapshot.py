@@ -32,9 +32,10 @@ def snapshot(rows, timestamp):
         state_source = title + ' ' + expected + ' ' + row[8]
         states = [code for name, code in STATES.items() if re.search(r'\b' + re.escape(name) + r'\b', state_source, re.IGNORECASE) or re.search(r'\b' + code + r'\b', state_source)]
         plans = []
-        if 'monthly' in text:
+        plan_text = re.sub(r'\b(?:no|without)\s+(?:a\s+)?(?:monthly|paid-in-full|full-term|full term)(?:\s+option)?', '', text)
+        if 'monthly' in plan_text:
             plans.append('Monthly')
-        if 'full-term' in text or 'full term' in text or 'paid-in-full' in text:
+        if 'full-term' in plan_text or 'full term' in plan_text or 'paid-in-full' in plan_text:
             plans.append('Full term')
         cases = []
         case_text = re.sub(r'\b(?:no|false|not a|without|never)\s+(?:false\s+|genuine\s+)?refund\b', '', text)
