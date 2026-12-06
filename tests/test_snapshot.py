@@ -1,4 +1,10 @@
+import csv
+import json
+import os
+import subprocess
+import tempfile
 import unittest
+from pathlib import Path
 from scripts.snapshot import snapshot
 
 HEADER = ['ID', 'Scenario', 'Spec link', 'Team', 'PT status', 'Latest run', 'Tracking card', 'Earlier IDs', 'Notes']
@@ -19,10 +25,31 @@ class SnapshotTest(unittest.TestCase):
         item = snapshot(rows, '2026-12-06T11:00:00-06:00')['scenarios'][0]
         self.assertEqual(item['states'], ['HI', 'AK'])
 
+    def test_positive_payment_is_not_tagged_as_refund_for_a_negated_refund(self):
+        rows = [[], [], [], HEADER, ['S-02', 'Complete a paid move', '', '', 'Green', '', '', '', 'Expected: Due today equals the charge; no false refund.']]
+        item = snapshot(rows, '2026-12-06T11:00:00-06:00')['scenarios'][0]
+        self.assertNotIn('Refund', item['cases'])
+        self.assertIn('Due today', item['cases'])
+
+    def test_unpaid_is_not_mistaken_for_paid(self):
+        rows = [[], [], [], HEADER, ['S-40', 'Scheduled unpaid bill', '', '', 'Yellow', '', '', '', 'Expected: An unpaid bill does not stop the move.']]
+        item = snapshot(rows, '2026-12-06T11:00:00-06:00')['scenarios'][0]
+        self.assertNotIn('Due today', item['cases'])
+        self.assertIn('Overdue / unpaid', item['cases'])
+
     def test_new_scenario_without_expected_fails_closed(self):
         rows = [[], [], [], HEADER, ['S-01', 'Move', '', '', 'Green', '', '', '', 'No expected result']]
         with self.assertRaises(ValueError):
             snapshot(rows, '2026-12-06T11:00:00-06:00')
+
+    def test_cli_dates_snapshot_to_csv_not_processing_time(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source, target = Path(directory) / 'source.csv', Path(directory) / 'output.json'
+            with source.open('w', newline='') as f:
+                csv.writer(f).writerows([[], [], [], HEADER, ['S-01', 'Move', '', '', 'Green', '', '', '', 'Expected: Proceed.']])
+            os.utime(source, (1796576400, 1796576400))
+            subprocess.run(['python3', 'scripts/snapshot.py', str(source), str(target)], check=True, capture_output=True)
+            self.assertEqual(json.loads(target.read_text())['asOf'], '2026-12-06T11:00:00-06:00')
 
     def test_changed_columns_fail_closed(self):
         rows = [[], [], [], ['ID', 'Scenario', '', '', 'PT status', '', '', '', 'Different column'], ['S-01', 'Move', '', '', 'Green', '', '', '', 'Expected: Proceed.']]

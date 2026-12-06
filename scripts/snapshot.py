@@ -37,8 +37,9 @@ def snapshot(rows, timestamp):
         if 'full-term' in text or 'full term' in text or 'paid-in-full' in text:
             plans.append('Full term')
         cases = []
+        case_text = re.sub(r'\b(?:no|false|not a|without|never)\s+(?:false\s+|genuine\s+)?refund\b', '', text)
         for name, terms in [('Refund', ('refund',)), ('Due today', ('due today', 'charge', 'paid')), ('$0 due', ('$0', 'zero')), ('Overdue / unpaid', ('overdue', 'unpaid', 'previous policy charge')), ('Payment problem', ('decline', 'rejection', 'processing', 'partial bind'))]:
-            if any(term in text for term in terms):
+            if any(re.search(r'(?<!\w)' + re.escape(term) + r'(?!\w)', case_text) for term in terms):
                 cases.append(name)
         scenarios.append({'id': row[0].strip(), 'title': title, 'status': status, 'expected': expected, 'row': number, 'states': states, 'plans': plans, 'cases': cases})
     if not scenarios:
@@ -51,7 +52,8 @@ def main():
         raise SystemExit('Usage: python3 scripts/snapshot.py <Scenarios.csv> <output.json>')
     with open(sys.argv[1], encoding='utf-8-sig', newline='') as f:
         rows = list(csv.reader(f))
-    result = snapshot(rows, datetime.now(ZoneInfo('America/Chicago')).isoformat(timespec='seconds'))
+    captured_at = datetime.fromtimestamp(Path(sys.argv[1]).stat().st_mtime, ZoneInfo('America/Chicago'))
+    result = snapshot(rows, captured_at.isoformat(timespec='seconds'))
     Path(sys.argv[2]).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(f"Wrote {len(result['scenarios'])} rows; inspect the output before publishing.")
 

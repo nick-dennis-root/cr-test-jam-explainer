@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-06T11:30:14-06:00",
+  "asOf": "2026-12-06T11:22:28-06:00",
   "scenarios": [
     {
       "id": "S-01",
@@ -23,7 +23,6 @@
       ],
       "plans": [],
       "cases": [
-        "Refund",
         "Due today"
       ]
     },
@@ -152,9 +151,7 @@
       "row": 17,
       "states": [],
       "plans": [],
-      "cases": [
-        "Due today"
-      ]
+      "cases": []
     },
     {
       "id": "S-14",
@@ -198,7 +195,6 @@
         "Monthly"
       ],
       "cases": [
-        "Refund",
         "Due today",
         "$0 due"
       ]
@@ -312,7 +308,6 @@
         "Monthly"
       ],
       "cases": [
-        "Refund",
         "Due today"
       ]
     },
@@ -507,7 +502,6 @@
       "states": [],
       "plans": [],
       "cases": [
-        "Due today",
         "Overdue / unpaid",
         "Payment problem"
       ]
@@ -557,9 +551,7 @@
       "plans": [
         "Monthly"
       ],
-      "cases": [
-        "$0 due"
-      ]
+      "cases": []
     },
     {
       "id": "S-45",
