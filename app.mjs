@@ -1,4 +1,4 @@
-import { matches } from './filters.mjs';
+import { loadSnapshot, matches } from './filters.mjs?v=2';
 
 const sheet = 'https://docs.google.com/spreadsheets/d/1DFR-SdeXqfrSFTfNq3TVDTGNH6Py00Wi9gxd5bZYHIc/edit';
 const figma = 'https://www.figma.com/design/jfYmg0alWCawg2ozovfQrb/?node-id=';
@@ -66,9 +66,7 @@ for (const control of [state, plan, money]) control.addEventListener('change', (
 document.querySelector('#clear').addEventListener('click', () => { state.value = ''; plan.value = ''; money.value = ''; visible = 8; render(); });
 more.addEventListener('click', () => { visible += 8; render(); });
 try {
-  const response = await fetch('data/scenarios.json');
-  if (!response.ok) throw new Error('Could not load scenarios');
-  const data = await response.json(); all = data.scenarios;
+  const data = await loadSnapshot(); all = data.scenarios;
   const states = [...new Set(all.flatMap(item => item.states))].sort();
   states.forEach(code => { const option = document.createElement('option'); option.value = code; option.textContent = code; state.append(option); });
   document.querySelector('#data-time').textContent = 'Data as of ' + new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', dateStyle:'medium', timeStyle:'short'}).format(new Date(data.asOf)) + ' CT';
