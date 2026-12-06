@@ -1,0 +1,601 @@
+{
+  "asOf": "2026-12-06T11:30:14-06:00",
+  "scenarios": [
+    {
+      "id": "S-01",
+      "title": "Open HostedX from Account and check flag gating",
+      "status": "Green",
+      "expected": "Flag on routes a supported move to HostedX C&R; flag off keeps the existing restriction.",
+      "row": 5,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-02",
+      "title": "Complete a paid Ohio → Illinois move",
+      "status": "Green",
+      "expected": "One approved bind issues IL and cancels OH; due today equals the recorded charge and there is no false refund.",
+      "row": 6,
+      "states": [
+        "OH",
+        "IL"
+      ],
+      "plans": [],
+      "cases": [
+        "Refund",
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-03",
+      "title": "Complete a same-state endorsement without starting a move",
+      "status": "Red",
+      "expected": "An in-state address edit quotes as an ordinary endorsement without the move explainer or new enrollment.",
+      "row": 7,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-04",
+      "title": "Show the explainer once per saved move",
+      "status": "Green",
+      "expected": "Show the explainer once per saved move, not on revisit without another save. The monthly billing note is monthly only.",
+      "row": 8,
+      "states": [
+        "OH",
+        "IL"
+      ],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": []
+    },
+    {
+      "id": "S-05",
+      "title": "Back out of a move and restore addresses without losing other edits",
+      "status": "Green",
+      "expected": "Nevermind restores mailing and original vehicle garages, keeps other edits and returns to endorsement profile review.",
+      "row": 9,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-06",
+      "title": "Stop an unsupported move on Save; verify correction and safe exit",
+      "status": "Red",
+      "expected": "Stop the unsupported address, including Continue on an unsupported draft. Verified correction returns to Policy details; no quote/bind or active policy change.",
+      "row": 10,
+      "states": [
+        "IL",
+        "HI",
+        "AK"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-07",
+      "title": "Stop an ineligible move without changing the policy",
+      "status": "Yellow",
+      "expected": "Typed ineligibility stops the move with CPAPI’s reason and leaves the active policy unchanged.",
+      "row": 11,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-08",
+      "title": "Cancel or abandon from the payment schedule",
+      "status": "Green",
+      "expected": "Cancel opens the abandon prompt; modal Cancel stays on schedule; Abandon exits without applying changes.",
+      "row": 12,
+      "states": [
+        "VA"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-09",
+      "title": "Carry over profile data and ask destination questions",
+      "status": "Green",
+      "expected": "Keep drivers and vehicles, move garaging, and ask CPAPI’s destination questions before quoting without inventing missing data.",
+      "row": 13,
+      "states": [
+        "IL",
+        "VA"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-10",
+      "title": "Match and disclose coverage and preserve edits",
+      "status": "Green",
+      "expected": "Carry over allowed coverages, disclose added/updated/removed coverage, and preserve edits through review.",
+      "row": 14,
+      "states": [
+        "IL",
+        "FL"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-11",
+      "title": "Show full review before required legal agreements",
+      "status": "Green",
+      "expected": "Show full replacement policy review before Legal for all money outcomes; effective date is visible before confirmation (checkout is fixed to today); no review label required.",
+      "row": 15,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-12",
+      "title": "Check review on phone and desktop",
+      "status": "Green",
+      "expected": "Show sticky price and Continue on mobile only; desktop review matches the desktop frame.",
+      "row": 16,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-13",
+      "title": "Reconcile premium, fee and credit breakdowns",
+      "status": "Green",
+      "expected": "Use CPAPI charges and credits; sum to signed net. Show equity rows only for a confirmed equity plan with an authoritative adjustment. Never infer them from a cent.",
+      "row": 17,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-14",
+      "title": "Keep paid-in-full billing and show the amount due",
+      "status": "Green",
+      "expected": "Retain paid-in-full; show amount due and Price breakdown only, with no monthly option or schedule.",
+      "row": 18,
+      "states": [],
+      "plans": [
+        "Monthly",
+        "Full term"
+      ],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-15",
+      "title": "Show current monthly amounts and dates before Legal",
+      "status": "Green",
+      "expected": "For a monthly charge, zero or refund, show CPAPI schedule before Legal only if at least one future bill exists and all future bills have dates. Label the refund row Refund today.",
+      "row": 19,
+      "states": [],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": [
+        "Refund",
+        "Due today",
+        "$0 due"
+      ]
+    },
+    {
+      "id": "S-16",
+      "title": "Complete a $0 move without charging or showing checkout",
+      "status": "Green",
+      "expected": "Explicit $0 goes through review and applicable monthly schedule to Legal. Agree & Update Policy binds without Checkout or a charge; no refund claim.",
+      "row": 20,
+      "states": [],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": [
+        "Refund",
+        "Due today",
+        "$0 due"
+      ]
+    },
+    {
+      "id": "S-17",
+      "title": "Complete a refund move without checkout",
+      "status": "Green",
+      "expected": "Show refund amount, skip Checkout, and confirm only the verified at-bind refund. Monthly schedule needs complete future dated bills.",
+      "row": 21,
+      "states": [],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": [
+        "Refund"
+      ]
+    },
+    {
+      "id": "S-18",
+      "title": "Bind once, verify the linked policies and confirm the outcome and documents",
+      "status": "Green",
+      "expected": "One confirmed bind links replacement and cancellation. Confirm new-state coverage and only verified payment/refund claims. Check document delivery separately.",
+      "row": 22,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Refund"
+      ]
+    },
+    {
+      "id": "S-19",
+      "title": "Explain a rejected payment or bind and leave the old policy active",
+      "status": "Green",
+      "expected": "Payment decline is recoverable; known bind rejection has a next step, not confirmation. Do not infer rejection from an ambiguous response.",
+      "row": 23,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Payment problem"
+      ]
+    },
+    {
+      "id": "S-20",
+      "title": "Recover from a partial bind without double charging or false success",
+      "status": "Gray",
+      "expected": "Ambiguous or partial bind stays unconfirmed; route to Support with no false success or blind retry. Name the active policy only when verified.",
+      "row": 24,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Payment problem"
+      ]
+    },
+    {
+      "id": "S-21",
+      "title": "Move into Virginia and complete driver-to-car assignments",
+      "status": "Yellow",
+      "expected": "VA Policy details renders an unresolved vehicle label as Not assigned, then asks required driver assignments before quoting.",
+      "row": 25,
+      "states": [
+        "VA"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-22",
+      "title": "Check destination requirements in other approved markets",
+      "status": "Green",
+      "expected": "Supported markets (including CA) follow CPAPI requirements and price when eligible; NJ PT agency limits do not determine market policy.",
+      "row": 26,
+      "states": [
+        "CA",
+        "FL",
+        "CT",
+        "NJ",
+        "GA"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-23",
+      "title": "Record successful, failed and partial outcomes in analytics",
+      "status": "Yellow",
+      "expected": "Verify explainer and Nevermind events and outcome view quote_reason / bind_failure_type. Do not count ambiguous as success.",
+      "row": 27,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-24",
+      "title": "Verify destination answers refresh CPAPI price and payment schedule",
+      "status": "Yellow",
+      "expected": "A material destination answer refreshes CPAPI price and dated schedule; HostedX renders the new values.",
+      "row": 28,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-25",
+      "title": "Reconcile monthly paid quote, credits, one Billing charge, and bound confirmation; no false refund",
+      "status": "Green",
+      "expected": "No-credit control: due today equals the one recorded charge; reconcile applied credits and tender separately for the credit control. Confirm from the bound result, not an estimate or default-card identity. No false refund.",
+      "row": 29,
+      "states": [],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": [
+        "Refund",
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-26",
+      "title": "Check Georgia against approved C&R restrictions",
+      "status": "Yellow",
+      "expected": "Apply existing endorsement restrictions and only approved C&R additions; outcome pending Product.",
+      "row": 30,
+      "states": [
+        "GA"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-27",
+      "title": "Recover from a blocked move, then quote a same-state edit",
+      "status": "Red",
+      "expected": "Correct or exit the blocked draft; active policy stays unchanged. An in-state edit then quotes as endorsement without a move explainer.",
+      "row": 31,
+      "states": [
+        "GA"
+      ],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-28",
+      "title": "Verify an in-flight move when the C&R flag is disabled",
+      "status": "Gray",
+      "expected": "Flag-off prevents new C&R entry and preserves ordinary endorsements. In-flight behavior is pending the approved continuation/rollback contract.",
+      "row": 32,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-29",
+      "title": "Start a move with an ordinary overdue bill on an active policy",
+      "status": "Yellow",
+      "expected": "An otherwise eligible policy can quote. The missed bill affects the old-policy settlement; it is not a separate charge or an automatic reason to block the move. Native uses the same settlement.",
+      "row": 33,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today",
+        "Overdue / unpaid"
+      ]
+    },
+    {
+      "id": "S-30",
+      "title": "Include a positive old-policy cancellation balance once",
+      "status": "Yellow",
+      "expected": "When cancellation leaves earned premium or fees unpaid, show Previous policy charge once; add it to the new first bill, subtract applicable credits and reconcile to signed Due today. The old statement balance need not equal the settlement. Future bills must not repeat it. Native uses the same signed calculation.",
+      "row": 34,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today",
+        "Overdue / unpaid"
+      ]
+    },
+    {
+      "id": "S-31",
+      "title": "Show a genuine refund and skip Checkout",
+      "status": "Yellow",
+      "expected": "Show the absolute refund amount, then Review, the monthly schedule if dated, and Agree & Update Policy on Legal without Checkout. Native shows the same signed refund in its own Checkout without payment controls. Only confirmed bind with a verified negative settlement supports a refund claim; main may use a quote amount.",
+      "row": 35,
+      "states": [],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": [
+        "Refund"
+      ]
+    },
+    {
+      "id": "S-32",
+      "title": "Keep a real 1–5¢ refund distinct from $0 and a false penny refund",
+      "status": "Gray",
+      "expected": "A real −$0.01 through −$0.05 is a refund, never $0; no Checkout. Native also preserves negative cents. A positive charge followed by refund copy is a defect, not proof of a true refund. Verify bind ledger separately before claiming issuance.",
+      "row": 36,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Refund",
+        "Due today",
+        "$0 due"
+      ]
+    },
+    {
+      "id": "S-33",
+      "title": "Distinguish true $0 from exact credit funding",
+      "status": "Yellow",
+      "expected": "Show $0.00 Due today, skip Checkout and bind only from Legal. No external card charge or refund; credit funding can create a $0 ledger record. Native uses a Continue screen without payment controls. Edge: HostedX can reject a missing default card even on nonpositive Legal; native does not have that precheck. Eligibility and refund funding without a default need synthetic verification.",
+      "row": 37,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Refund",
+        "Due today",
+        "$0 due"
+      ]
+    },
+    {
+      "id": "S-34",
+      "title": "Explain a known processor decline without changing the old policy",
+      "status": "Yellow",
+      "expected": "A typed decline stops before replacement or cancellation. HostedX shows Payment Error and remains on Checkout; native alerts Transaction Declined. No confirmation. Only an explicit decline supports a retry after the card is corrected; a generic 422 does not.",
+      "row": 38,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Payment problem"
+      ]
+    },
+    {
+      "id": "S-35",
+      "title": "Keep a known rejection separate from an ambiguous or partial bind",
+      "status": "Gray",
+      "expected": "Known rejection should give a next step; HostedX can fail silently or show a generic error where native alerts. After a lost response, generic 422/500, or after money or policy creation, do not claim success, guess which policy is active, or resubmit. Neither flow reliably explains partial state; inspect the policies and Billing through Support.",
+      "row": 39,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Payment problem"
+      ]
+    },
+    {
+      "id": "S-36",
+      "title": "Itemize only an authoritative positive or negative equity adjustment",
+      "status": "Gray",
+      "expected": "Confirmed positive equity shows One-time down payment; confirmed negative shows Payment deferral. Never show both for one adjustment. Rows must reconcile exactly to signed total. Main infers both from premium differences; native renders returned charge lines. Genuine equity end-to-end parity is unverified.",
+      "row": 40,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-37",
+      "title": "Do not invent equity on non-equity or unconfirmed plans",
+      "status": "Gray",
+      "expected": "No equity rows or equity copy when non-equity or unspecified. Show actual first premium and all supported lines; if an allocation is unavailable, do not invent a base premium. Main can fabricate equity from a difference; native uses returned lines. A cent cutoff does not establish plan type.",
+      "row": 41,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-38",
+      "title": "Keep monthly billing and show only the new dated schedule",
+      "status": "Yellow",
+      "expected": "No paid-in-full toggle. Review → dated schedule → Legal when every future bill is dated and at least one exists. Today follows the signed amount, future rows match CPAPI and exclude old debt. If dates are missing, skip the schedule and log missing data, not a pass. Native retains monthly but has no equivalent pre-Legal dated screen.",
+      "row": 42,
+      "states": [
+        "OH",
+        "IL"
+      ],
+      "plans": [
+        "Monthly",
+        "Full term"
+      ],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-39",
+      "title": "Keep paid-in-full billing without a monthly schedule",
+      "status": "Yellow",
+      "expected": "Show term premium separately from signed Due today or Refund, one Price breakdown tab, no installment fee/schedule or monthly toggle. Native also retains the original period.",
+      "row": 43,
+      "states": [],
+      "plans": [
+        "Monthly",
+        "Full term"
+      ],
+      "cases": [
+        "Refund",
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-40",
+      "title": "Keep a scheduled unpaid bill separate from a processing payment",
+      "status": "Yellow",
+      "expected": "A pending instalment with no payment is not an in-flight processor transaction and does not by itself stop C&R. A successful payment not yet linked to a policy transaction is a separate receivable state, not proof of an account lock. Native shares these rules.",
+      "row": 44,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today",
+        "Overdue / unpaid",
+        "Payment problem"
+      ]
+    },
+    {
+      "id": "S-41",
+      "title": "Block bind while the old payment account is processing",
+      "status": "Gray",
+      "expected": "Quote is not proof of bindability. A confirmed processing account blocks shared bind preflight before a new C&R charge. Native can surface the service message; HostedX may show a generic failure. Do not blindly retry; confirm ledger/bind status and refresh before any deliberate later attempt.",
+      "row": 45,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today",
+        "Payment problem"
+      ]
+    },
+    {
+      "id": "S-42",
+      "title": "Block bind when cancellation is already scheduled but not effective",
+      "status": "Gray",
+      "expected": "The in-force policy can reach quote; an actual future-effective cancellation revision blocks shared bind before money. Keep its original effective cancellation date and do not promise coverage beyond it. Native shares the gate; HostedX may lack a useful error.",
+      "row": 46,
+      "states": [],
+      "plans": [],
+      "cases": []
+    },
+    {
+      "id": "S-43",
+      "title": "Stop an already canceled or expired policy at bridge entry",
+      "status": "Yellow",
+      "expected": "New HostedX bridge rejects canceled/expired policy; no C&R checkout, charge, or restoration of days without coverage. An already-open quote still faces bind validation. Native shares bind validation; its exact front-door navigation after lapse is unverified.",
+      "row": 47,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-44",
+      "title": "Keep a dated fee-only recurring bill without inventing premium",
+      "status": "Gray",
+      "expected": "A nonzero dated new-term fee-only invoice stays in the monthly schedule at its actual amount. Old-term fees follow proration; do not assume all survive or all are waived. Main’s recurring-premium average can mislabel the first payment. Native shares billing, not the dated schedule.",
+      "row": 48,
+      "states": [],
+      "plans": [
+        "Monthly"
+      ],
+      "cases": [
+        "$0 due"
+      ]
+    },
+    {
+      "id": "S-45",
+      "title": "Compare default and secondary saved card selection",
+      "status": "Yellow",
+      "expected": "Main offers only the default or re-entry; native can select a second saved card without retyping. This is a parity gap. Paid confirmation must show only the checkout-selected card when known, otherwise omit that sentence; no amount or fresh default lookup.",
+      "row": 49,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-46",
+      "title": "Use a one-time card without naming or changing the default",
+      "status": "Yellow",
+      "expected": "HostedX lets the customer enter a different card without saving it; native uses an Add Card flow, not the same use-once promise. Main can wrongly name the account default on confirmation. With no checkout card identity, omit the card sentence and never show a paid amount.",
+      "row": 50,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Due today"
+      ]
+    },
+    {
+      "id": "S-47",
+      "title": "Reject an unfulfilled repayment plan with a next step",
+      "status": "Yellow",
+      "expected": "CPAPI blocks the interstate quote with a typed repayment-plan rejection (and rechecks at bind); no money or policy changes. Native offers Notify support. The traced HostedX save can fall through to a generic error rather than next steps. Record the response and visible screen separately.",
+      "row": 51,
+      "states": [],
+      "plans": [],
+      "cases": [
+        "Payment problem"
+      ]
+    }
+  ]
+}
